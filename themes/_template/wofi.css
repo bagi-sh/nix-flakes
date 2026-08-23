@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Wofi CSS Variables Template (Genérico para Dark ou Light)
+   ========================================================================== */
+@define-color bg                 #1e1e2e; /* Fundo da janela do launcher */
+@define-color fg                 #cdd6f4; /* Cor do texto das opções */
+@define-color input-bg           #181825; /* Fundo do campo de pesquisa */
+@define-color border-color       #313244; /* Borda da janela e do campo */
+@define-color focus-border       #cba6f7; /* Borda do campo quando focado */
+@define-color entry-hover        #313244; /* Fundo do item sob o mouse */
+@define-color entry-selected     #cba6f7; /* Fundo do item selecionado */
+@define-color entry-selected-fg  #11111b; /* Texto do item selecionado */

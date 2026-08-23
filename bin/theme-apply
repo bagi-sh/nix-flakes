@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+
+# Motor de Aplicação de Temas
+DOTFILES_DIR="$HOME/dotfiles"
+CONFIG_THEMES_DIR="$HOME/.config/themes"
+ACTIVE_THEME_FILE="$HOME/.config/active_theme"
+ACTIVE_MODE_FILE="$HOME/.config/active_mode"
+
+THEME="${1:-}"
+MODE="${2:-}"
+
+# Se o tema não foi fornecido, tenta ler o tema ativo atual ou usa catppuccin
+if [ -z "$THEME" ]; then
+    if [ -f "$ACTIVE_THEME_FILE" ]; then
+        THEME=$(cat "$ACTIVE_THEME_FILE" | tr -d '[:space:]')
+    else
+        THEME="catppuccin"
+    fi
+fi
+
+# Se o modo (dark/light) não foi fornecido, tenta ler do arquivo de modo ou symlink
+if [ -z "$MODE" ]; then
+    if [ -f "$ACTIVE_MODE_FILE" ]; then
+        MODE=$(cat "$ACTIVE_MODE_FILE" | tr -d '[:space:]')
+    elif [ -L "$CONFIG_THEMES_DIR/active" ]; then
+        TARGET=$(readlink "$CONFIG_THEMES_DIR/active")
+        MODE=$(basename "$TARGET")
+    else
+        MODE="dark"
+    fi
+fi
+
+# Validação do modo
+if [ "$MODE" != "dark" ] && [ "$MODE" != "light" ]; then
+    MODE="dark"
+fi
+
+THEME_DIR="$DOTFILES_DIR/themes/$THEME/$MODE"
+
+# Validação do diretório do tema
+if [ ! -d "$THEME_DIR" ]; then
+    echo "Erro: Tema '$THEME' com modo '$MODE' não encontrado em $THEME_DIR" >&2
+    exit 1
+fi
+
+# Garante que ~/.config/themes existe
+mkdir -p "$CONFIG_THEMES_DIR"
+
+# Atualiza link simbólico central e links diretos dos apps
+ln -sfn "$THEME_DIR" "$CONFIG_THEMES_DIR/active"
+[ -f "$THEME_DIR/style.css" ] && ln -sfn "$THEME_DIR/style.css" "$DOTFILES_DIR/dotconfig/waybar/colors.css"
+[ -f "$THEME_DIR/wofi.css" ] && ln -sfn "$THEME_DIR/wofi.css" "$DOTFILES_DIR/dotconfig/wofi/colors.css"
+[ -f "$THEME_DIR/swaync.css" ] && ln -sfn "$THEME_DIR/swaync.css" "$DOTFILES_DIR/dotconfig/swaync/colors.css"
+
+# Salva o estado atual
+echo "$THEME" > "$ACTIVE_THEME_FILE"
+echo "$MODE" > "$ACTIVE_MODE_FILE"
+
+# Aplicação de Wallpaper com animação aleatória do awww
+WALLPAPERS_DIR="$DOTFILES_DIR/themes/$THEME/wallpapers"
+if [ -d "$WALLPAPERS_DIR" ]; then
+    WALLPAPER=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | shuf -n 1)
+    if [ -n "$WALLPAPER" ]; then
+        if command -v awww >/dev/null 2>&1; then
+            TRANSITIONS=("fade" "wipe" "wave" "grow" "center" "any" "outer" "top" "bottom" "left" "right")
+            RANDOM_TRANS=${TRANSITIONS[$RANDOM % ${#TRANSITIONS[@]}]}
+            RANDOM_ANGLE=$((RANDOM % 360))
+            
+            awww img "$WALLPAPER" \
+                --transition-type "$RANDOM_TRANS" \
+                --transition-angle "$RANDOM_ANGLE" \
+                --transition-fps 60 \
+                --transition-step 90 \
+                --transition-duration 2 >/dev/null 2>&1 &
+        elif command -v swww >/dev/null 2>&1; then
+            swww img "$WALLPAPER" --transition-type random --transition-fps 60 >/dev/null 2>&1 &
+        fi
+    fi
+fi
+
+# Atualiza esquema GTK
+if [ "$MODE" = "dark" ]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
+else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null
+fi
+
+# Recarrega Waybar
+pkill -SIGUSR2 waybar 2>/dev/null
+
+# Recarrega SwayNC de forma confiável
+if command -v swaync-client >/dev/null 2>&1; then
+    swaync-client -rs >/dev/null 2>&1 || (pkill swaync 2>/dev/null; sleep 0.2; swaync >/dev/null 2>&1 &)
+fi
+
+# Notificação
+notify-send "Tema Atualizado" "Tema: $THEME ($MODE)" -i preferences-desktop-theme 2>/dev/null
+
+echo "Tema '$THEME' ($MODE) aplicado com sucesso!"

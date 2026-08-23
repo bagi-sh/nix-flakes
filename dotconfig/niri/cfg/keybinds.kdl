@@ -6,7 +6,9 @@ binds {
     Mod+V hotkey-overlay-title="Cliphist" { spawn "sh" "-c" "cliphist list | wofi --dmenu | cliphist decode | wl-copy"; }
     Mod+Alt+V hotkey-overlay-title="Wipe Cliphist" { spawn "cliphist" "wipe"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
-    Mod+Alt+W hotkey-overlay-title="Toggle Waybar" { spawn-sh "pkill -SIGUSR1 waybar"; }
+    Mod+Alt+R hotkey-overlay-title="Toggle Waybar" { spawn-sh "pkill -SIGUSR1 waybar"; }
+    Mod+Alt+T hotkey-overlay-title="Theme Menu: wofi" { spawn "~/dotfiles/bin/menu-theme"; }
+    Mod+Alt+W hotkey-overlay-title="Wallpaper Menu: wofi" { spawn "~/dotfiles/bin/menu-wallpaper"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     // Audio & Media Keys

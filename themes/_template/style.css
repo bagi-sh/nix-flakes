@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Waybar CSS Variables Template (Genérico para Dark ou Light)
+   ========================================================================== */
+@define-color bg              #1e1e2e; /* Fundo principal da barra */
+@define-color fg              #cdd6f4; /* Cor principal de texto/ícones */
+@define-color ws-active-bg    #cba6f7; /* Fundo do workspace ativo */
+@define-color ws-active-fg    #11111b; /* Texto do workspace ativo */
+@define-color ws-hover-bg     #45475a; /* Fundo do workspace ao passar o mouse */
+@define-color ws-hover-fg     #cdd6f4; /* Texto do workspace ao passar o mouse */
+@define-color ws-inactive     #6c7086; /* Cor do workspace inativo */
+@define-color module-bg       #181825; /* Fundo dos módulos (CPU, memória, relógio) */
+@define-color border-color    #313244; /* Cor das bordas */
+@define-color accent          #cba6f7; /* Cor de destaque/acento */

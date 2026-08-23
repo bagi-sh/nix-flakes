@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SwayNC Notification Center Template (Genérico para Dark ou Light)
+   ========================================================================== */
+:root {
+  --cc-bg: #1e1e2e;                  /* Fundo do centro de notificações */
+  --noti-bg: #181825;                /* Fundo dos cards de notificação */
+  --noti-bg-darker: #11111b;         /* Fundo de elementos secundários/inputs */
+  --noti-bg-hover: #313244;          /* Fundo de hover nas notificações */
+  --noti-bg-focus: #45475a;          /* Fundo de foco */
+  --noti-border-color: #313244;      /* Cor das bordas */
+  --noti-close-bg: #313244;          /* Fundo do botão fechar */
+  --noti-close-bg-hover: #45475a;    /* Fundo do botão fechar ao passar mouse */
+  --text-color: #cdd6f4;             /* Cor do texto principal */
+  --text-color-disabled: #6c7086;    /* Cor do texto secundário/desabilitado */
+  --bg-selected: #cba6f7;            /* Cor de botões e switches selecionados */
+}

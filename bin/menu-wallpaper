@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+# Menu Wofi para Seleção de Papel de Parede do Tema Ativo
+DOTFILES_DIR="$HOME/dotfiles"
+ACTIVE_THEME_FILE="$HOME/.config/active_theme"
+
+if [ -f "$ACTIVE_THEME_FILE" ]; then
+    CURRENT_THEME=$(cat "$ACTIVE_THEME_FILE" | tr -d '[:space:]')
+else
+    CURRENT_THEME="catppuccin"
+fi
+
+WALLPAPERS_DIR="$DOTFILES_DIR/themes/$CURRENT_THEME/wallpapers"
+
+if [ ! -d "$WALLPAPERS_DIR" ]; then
+    notify-send "Erro Wallpaper" "Diretório $WALLPAPERS_DIR não encontrado!" -u critical 2>/dev/null
+    exit 1
+fi
+
+WALLPAPERS=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -exec basename {} \; | sort)
+
+if [ -z "$WALLPAPERS" ]; then
+    notify-send "Wallpaper" "Nenhum wallpaper encontrado em $WALLPAPERS_DIR" 2>/dev/null
+    exit 0
+fi
+
+SELECTED=$(echo "$WALLPAPERS" | wofi --dmenu --prompt "Wallpaper ($CURRENT_THEME)" --width 450 --lines 8)
+
+[ -z "$SELECTED" ] && exit 0
+
+CHOSEN_PATH="$WALLPAPERS_DIR/$SELECTED"
+
+if [ -f "$CHOSEN_PATH" ]; then
+    if command -v awww >/dev/null 2>&1; then
+        TRANSITIONS=("fade" "wipe" "wave" "grow" "center" "any" "outer" "top" "bottom" "left" "right")
+        RANDOM_TRANS=${TRANSITIONS[$RANDOM % ${#TRANSITIONS[@]}]}
+        RANDOM_ANGLE=$((RANDOM % 360))
+        
+        awww img "$CHOSEN_PATH" \
+            --transition-type "$RANDOM_TRANS" \
+            --transition-angle "$RANDOM_ANGLE" \
+            --transition-fps 60 \
+            --transition-step 90 \
+            --transition-duration 2 >/dev/null 2>&1 &
+    elif command -v swww >/dev/null 2>&1; then
+        swww img "$CHOSEN_PATH" --transition-type random --transition-fps 60 >/dev/null 2>&1 &
+    fi
+    notify-send "Wallpaper Atualizado" "$SELECTED" -i preferences-desktop-wallpaper 2>/dev/null
+fi

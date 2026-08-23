@@ -10,6 +10,15 @@
   home.packages = with pkgs; [
     discord
     ripgrep
+    git-lfs
+  ];
+
+  home.sessionVariables = {
+    STARSHIP_CONFIG = "/home/bagi/.config/themes/active/starship.toml";
+  };
+
+  home.sessionPath = [
+    "$HOME/dotfiles/bin"
   ];
 
 xdg.configFile = {

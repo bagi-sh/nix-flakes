@@ -1,0 +1,8 @@
+@define-color bg #111111;
+@define-color fg #cccccc;
+@define-color input-bg #1a1a1a;
+@define-color border-color #333333;
+@define-color focus-border #888888;
+@define-color entry-hover #222222;
+@define-color entry-selected #333333;
+@define-color entry-selected-fg #ffffff;

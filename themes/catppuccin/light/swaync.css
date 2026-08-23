@@ -1,0 +1,13 @@
+:root {
+  --cc-bg: #eff1f5;
+  --noti-bg: #e6e9ef;
+  --noti-bg-darker: #dce0e8;
+  --noti-bg-hover: #ccd0da;
+  --noti-bg-focus: #bcc0cc;
+  --noti-border-color: #ccd0da;
+  --noti-close-bg: #ccd0da;
+  --noti-close-bg-hover: #bcc0cc;
+  --text-color: #4c4f69;
+  --text-color-disabled: #9ca0b0;
+  --bg-selected: #8839ef;
+}

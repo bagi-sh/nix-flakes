@@ -1,0 +1,23 @@
+# Gruvbox Light Starship
+format = """$directory$git_branch$git_status$c$rust$golang$nodejs$cmd_duration$line_break$character"""
+
+[directory]
+style = "bold #076678"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+style = "bold #b57614"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold #9d0006"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[cmd_duration]
+style = "bold #af3a03"
+format = "took [$duration]($style) "
+
+[character]
+success_symbol = "[➜](bold #79740e)"
+error_symbol = "[✗](bold #9d0006)"

@@ -1,0 +1,23 @@
+# Catppuccin Latte (Light) Starship
+format = """$directory$git_branch$git_status$c$rust$golang$nodejs$cmd_duration$line_break$character"""
+
+[directory]
+style = "bold #1e66f5"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+style = "bold #ea76cb"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold #d20f39"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[cmd_duration]
+style = "bold #df8e1d"
+format = "took [$duration]($style) "
+
+[character]
+success_symbol = "[➜](bold #40a02b)"
+error_symbol = "[✗](bold #d20f39)"

@@ -7,3 +7,9 @@ set -gx GIT_AUTHOR_NAME "bagi"
 if test -d /home/bagi/.local/bin; and not contains /home/bagi/.local/bin $PATH
     set -gx PATH /home/bagi/.local/bin $PATH
 end
+
+if test -d /home/bagi/dotfiles/bin; and not contains /home/bagi/dotfiles/bin $PATH
+    set -gx PATH /home/bagi/dotfiles/bin $PATH
+end
+
+set -gx STARSHIP_CONFIG "$HOME/.config/themes/active/starship.toml"

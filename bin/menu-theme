@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+# Menu Wofi para Seleção de Temas
+DOTFILES_DIR="$HOME/dotfiles"
+THEMES_DIR="$DOTFILES_DIR/themes"
+ACTIVE_THEME_FILE="$HOME/.config/active_theme"
+ACTIVE_MODE_FILE="$HOME/.config/active_mode"
+
+# Identifica tema atual
+if [ -f "$ACTIVE_THEME_FILE" ]; then
+    CURRENT_THEME=$(cat "$ACTIVE_THEME_FILE" | tr -d '[:space:]')
+else
+    CURRENT_THEME="catppuccin"
+fi
+
+# Identifica modo atual
+if [ -f "$ACTIVE_MODE_FILE" ]; then
+    CURRENT_MODE=$(cat "$ACTIVE_MODE_FILE" | tr -d '[:space:]')
+elif [ -L "$HOME/.config/themes/active" ]; then
+    CURRENT_MODE=$(basename "$(readlink "$HOME/.config/themes/active")")
+else
+    CURRENT_MODE="dark"
+fi
+
+# Opção de alternância
+TOGGLE_LABEL="󰔎 Alternar Modo Dark / Light (Atual: $CURRENT_MODE)"
+
+# Lista de opções para o Wofi
+MENU_OPTIONS="$TOGGLE_LABEL\n"
+
+for dir in "$THEMES_DIR"/*; do
+    if [ -d "$dir" ] && [[ "$(basename "$dir")" != _* ]] && [ "$(basename "$dir")" != "active" ]; then
+        theme_name=$(basename "$dir")
+        case "$theme_name" in
+            "catppuccin") icon="󰄛" ;;
+            "gruvbox")    icon="󰉦" ;;
+            "monochrome") icon="󰔏" ;;
+            *)            icon="󰈊" ;;
+        esac
+        
+        if [ "$theme_name" = "$CURRENT_THEME" ]; then
+            MENU_OPTIONS+="$icon $theme_name (Ativo)\n"
+        else
+            MENU_OPTIONS+="$icon $theme_name\n"
+        fi
+    fi
+done
+
+SELECTED=$(echo -e "$MENU_OPTIONS" | sed '/^$/d' | wofi --dmenu --prompt "Selecione o Tema" --width 380 --lines 6)
+
+[ -z "$SELECTED" ] && exit 0
+
+if [[ "$SELECTED" == *"$TOGGLE_LABEL"* ]]; then
+    if [ "$CURRENT_MODE" = "dark" ]; then
+        NEW_MODE="light"
+    else
+        NEW_MODE="dark"
+    fi
+    "$DOTFILES_DIR/bin/theme-apply" "$CURRENT_THEME" "$NEW_MODE"
+else
+    # Extrai o nome puro do tema selecionado (remove ícones e '(Ativo)')
+    CHOSEN_THEME=$(echo "$SELECTED" | awk '{print $2}')
+    if [ -d "$THEMES_DIR/$CHOSEN_THEME" ]; then
+        "$DOTFILES_DIR/bin/theme-apply" "$CHOSEN_THEME" "$CURRENT_MODE"
+    fi
+fi
