@@ -1,0 +1,21 @@
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    slowdown 0.6
+}
+
+cursor {
+    xcursor-theme "Twilight-cursors"
+    xcursor-size 16
+    hide-after-inactive-ms 6000
+}
+
+overview {
+    zoom 0.71
+}
+
+hotkey-overlay {
+    hide-not-bound
+    skip-at-startup
+}

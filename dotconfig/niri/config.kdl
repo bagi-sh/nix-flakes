@@ -1,0 +1,7 @@
+// Niri Modular Configuration
+include "cfg/autostart.kdl"
+include "cfg/input.kdl"
+include "cfg/layout.kdl"
+include "cfg/appearance.kdl"
+include "cfg/windowrules.kdl"
+include "cfg/keybinds.kdl"
