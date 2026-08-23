@@ -37,6 +37,7 @@ window#waybar {
 #pulseaudio,
 #battery,
 #tray,
+#custom-swaync,
 #custom-theme,
 #custom-power {
     margin: 4px;
