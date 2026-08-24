@@ -9,5 +9,5 @@ result-*
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
 
-# Ignore AI task planning and report markdown files
 tasks/
+active/
