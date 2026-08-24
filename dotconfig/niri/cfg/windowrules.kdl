@@ -16,6 +16,15 @@ window-rule {
 window-rule {
     open-maximized-to-edges false
 }
+window-rule {
+    match app-id=r"^(zen-alpha|zen-browser|zen|obsidian|mpv|discord|vesktop)$"
+    open-maximized true
+}
+
+window-rule {
+    match app-id=r"^(org.kde.kdeconnect.daemon|org.kde.kdeconnect-indicator|pavucontrol|blueman-manager|pavu*|kdeconnect)$"
+    open-floating true
+}
 
 window-rule {
     match app-id="Alacritty"
