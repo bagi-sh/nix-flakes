@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SwayNC Notification Center Template (Nord Dark)
+   ========================================================================== */
+:root {
+  --cc-bg: #2e3440;
+  --noti-bg: #3b4252;
+  --noti-bg-darker: #2e3440;
+  --noti-bg-hover: #434c5e;
+  --noti-bg-focus: #4c566a;
+  --noti-border-color: #434c5e;
+  --noti-close-bg: #434c5e;
+  --noti-close-bg-hover: #4c566a;
+  --text-color: #d8dee9;
+  --text-color-disabled: #4c566a;
+  --bg-selected: #81a1c1;
+}

@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Waybar CSS Variables Template (Nord Dark)
+   ========================================================================== */
+@define-color bg              #2e3440;
+@define-color fg              #d8dee9;
+@define-color ws-active-bg    #81a1c1;
+@define-color ws-active-fg    #2e3440;
+@define-color ws-hover-bg     #434c5e;
+@define-color ws-hover-fg     #eceff4;
+@define-color ws-inactive     #4c566a;
+@define-color module-bg       #3b4252;
+@define-color border-color    #434c5e;
+@define-color accent          #88c0d0;

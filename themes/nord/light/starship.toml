@@ -1,0 +1,25 @@
+# ==============================================================================
+# Starship Prompt Template (Nord Light)
+# ==============================================================================
+format = """$directory$git_branch$git_status$c$rust$golang$nodejs$cmd_duration$line_break$character"""
+
+[directory]
+style = "bold #5e81ac"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+style = "bold #b48ead"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold #bf616a"
+format = "([\[$all_status$ahead_behind\]]($style) )"
+
+[cmd_duration]
+style = "bold #d08770"
+format = "took [$duration]($style) "
+
+[character]
+success_symbol = "[➜](bold #a3be8c)"
+error_symbol = "[✗](bold #bf616a)" 
