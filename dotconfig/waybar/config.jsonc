@@ -14,11 +14,11 @@
   ],
 
   "modules-right": [
-    "cpu",
-    "memory",
-    "backlight",
-    "pulseaudio",
     "tray",
+    "pulseaudio",
+    "backlight",
+    "memory",
+    "cpu",
     "custom/swaync",
     "custom/power"
   ],

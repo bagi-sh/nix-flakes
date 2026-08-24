@@ -1,4 +1,4 @@
 return {
   colorscheme = "matteblack",
-  background = "light",
+  background = "dark",
 }

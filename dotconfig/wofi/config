@@ -8,10 +8,12 @@ anchor=center
 show=drun
 prompt=Search...
 allow_images=true
+stylesheet=/home/bagi/.config/wofi/style.css
 image_size=28
+columns=2
 insensitive=true
 no_actions=true
-term=alacritty
+term=foot
 
 # Navigation
 key_expand=Tab

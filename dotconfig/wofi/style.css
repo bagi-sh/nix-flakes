@@ -1,11 +1,10 @@
-@import "colors.css";
+@import url("/home/bagi/.config/themes/active/wofi.css");
 
 * {
     font-family: "JetBrainsMono Nerd Font";
     font-size: 14px;
 }
 
-/* Janela Principal - 100% Opaca */
 window {
     background-color: @bg;
     color: @fg;

@@ -38,17 +38,10 @@ window#waybar {
 #battery,
 #tray,
 #custom-swaync,
-#custom-theme,
 #custom-power {
-    margin: 4px;
-    padding: 0 10px;
-    background: @module-bg;
+    margin: 1px;
+    padding: 0 5px;
     border-radius: 0;
-}
-
-#language {
-    min-width: 12px;
-    margin: 0 7.5px;
 }
 
 #workspaces,

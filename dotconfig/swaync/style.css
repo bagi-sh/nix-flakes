@@ -1,1 +1,123 @@
-style-dark.css
+@import 'colors.css';
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Roboto", sans-serif;
+  font-weight: bold;
+}
+
+/* --- Janela principal do Centro de Controle --- */
+.control-center {
+  background: var(--cc-bg);
+  border: 2px solid var(--noti-border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  color: var(--text-color);
+  padding: 12px;
+}
+
+/* --- Cards de Notificação --- */
+.notification-row {
+  outline: none;
+  margin: 8px;
+}
+
+.notification {
+  background: var(--noti-bg);
+  border: 1px solid var(--noti-border-color);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.notification:hover {
+  background: var(--noti-bg-hover);
+}
+
+.notification-content {
+  color: var(--text-color);
+}
+
+.notification .summary {
+  color: var(--bg-selected); /* Destaque em tom amarelo Gruvbox */
+  font-size: 1.1rem;
+}
+
+.notification .body {
+  color: var(--text-color);
+}
+
+.notification .time {
+  color: var(--text-color-disabled);
+}
+
+/* --- Botão de Fechar Notificação --- */
+.close-button {
+  background: var(--noti-close-bg);
+  color: var(--text-color);
+  border-radius: 50%;
+  padding: 2px;
+  margin: 4px;
+}
+
+.close-button:hover {
+  background: var(--noti-close-bg-hover);
+}
+
+/* --- Widgets do Centro de Controle --- */
+.widget-title {
+  color: var(--text-color);
+  font-size: 1.2rem;
+  margin: 10px;
+}
+
+.widget-title > button {
+  background: var(--noti-bg-hover);
+  color: var(--text-color);
+  border: 1px solid var(--noti-border-color);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.widget-title > button:hover {
+  background: var(--noti-bg-focus);
+}
+
+.widget-dnd {
+  background: var(--noti-bg-darker);
+  border-radius: 8px;
+  padding: 8px;
+  margin: 10px 0;
+  color: var(--text-color);
+}
+
+.widget-dnd > switch {
+  background: var(--noti-bg-focus);
+  border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+  background: var(--bg-selected);
+}
+
+/* --- Grid de Botões (Wi-Fi, etc) --- */
+.widget-buttons-grid {
+  background: var(--noti-bg-darker);
+  border-radius: 8px;
+  padding: 8px;
+  margin: 10px 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: var(--noti-bg-hover);
+  color: var(--text-color);
+  border-radius: 6px;
+  border: 1px solid var(--noti-border-color);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: var(--noti-bg-focus);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: var(--bg-selected);
+  color: var(--noti-bg-darker);
+}

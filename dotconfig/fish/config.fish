@@ -1,6 +1,6 @@
 # Interactive session configuration
 if status is-interactive
-    starship init fish | source
     clear
     fastfetch
+    starship init fish | source
 end
