@@ -14,10 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # spotatui = {
-      # url = "github:LargeModGames/spotatui";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    spotatui = {
+      url = "github:LargeModGames/spotatui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
 #    goanime = {
 #      url = "github:gayanvoice/goanime"; # Repositório que fornece a derivation/flake do goanime
@@ -25,7 +25,7 @@
 #    };
 
   };
-  outputs = { self, nixpkgs, zen-browser, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, zen-browser, home-manager, spotatui, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };

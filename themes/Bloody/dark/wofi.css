@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Wofi CSS Variables (Pywal Merged Palette)
+   ========================================================================== */
+@define-color bg                 #081014;
+@define-color fg                 #c7ced2;
+@define-color input-bg           #11232c;
+@define-color border-color       #58646b;
+@define-color focus-border       #BB354A;
+@define-color entry-hover        #1c3845;
+@define-color entry-selected     #BB354A;
+@define-color entry-selected-fg  #081014;

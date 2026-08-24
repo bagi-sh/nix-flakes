@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SwayNC Notification Center (Pywal Merged Light Palette)
+   ========================================================================== */
+:root {
+  --cc-bg: #e5e9e6;
+  --noti-bg: #d5dcd7;
+  --noti-bg-darker: #c6cfc9;
+  --noti-bg-hover: #b7c2ba;
+  --noti-bg-focus: #b7c2ba;
+  --noti-border-color: #b8c2bc;
+  --noti-close-bg: #b8c2bc;
+  --noti-close-bg-hover: #b7c2ba;
+  --text-color: #081014;
+  --text-color-disabled: #b8c2bc;
+  --bg-selected: #BB354A;
+}

@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Waybar CSS Variables (Pywal Merged Palette)
+   ========================================================================== */
+@define-color bg              #081014;
+@define-color fg              #c7ced2;
+@define-color ws-active-bg    #BB354A;
+@define-color ws-active-fg    #081014;
+@define-color ws-hover-bg     #1c3845;
+@define-color ws-hover-fg     #c7ced2;
+@define-color ws-inactive     #58646b;
+@define-color module-bg       #11232c;
+@define-color border-color    #58646b;
+@define-color accent          #BB354A;

@@ -1,0 +1,25 @@
+# ==============================================================================
+# Starship Prompt Template (Pywal Merged Light Palette)
+# ==============================================================================
+format = """$directory$git_branch$git_status$c$rust$golang$nodejs$cmd_duration$line_break$character"""
+
+[directory]
+style = "bold #203c4b"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+style = "bold #a14853"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold #BB354A"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[cmd_duration]
+style = "bold #705d6a"
+format = "took [$duration]($style) "
+
+[character]
+success_symbol = "[➜](bold #4a5a63)"
+error_symbol = "[✗](bold #BB354A)"
