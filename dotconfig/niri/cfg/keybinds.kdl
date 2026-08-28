@@ -156,6 +156,5 @@ binds {
 
     // Session & Inhibitors
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-    Mod+Shift+E     { quit; }
-    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+Q                       { spawn "powermenu.sh"; }
 }
