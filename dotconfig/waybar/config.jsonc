@@ -31,7 +31,7 @@
       "(.*) — Zen Browser": "󰈹 Zen",
       "(.*)Zen Browser": "󰈹 Zen",
       "(.*)Discord": "󰙯 Discord",
-      "(.*)Alacritty": "󰞷 Term",
+      "(.*)fish": "󰞷 Term",
       "(.*)Foot": "󰞷 Term",
       "(.*)KDE Connect(.*)": " KDE Connect",
       "(.*)nvim(.*)": " Neovim",

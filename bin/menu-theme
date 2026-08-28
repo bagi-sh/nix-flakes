@@ -23,7 +23,7 @@ else
 fi
 
 # Opção de alternância
-TOGGLE_LABEL="󰔎 Alternar Modo Dark / Light (Atual: $CURRENT_MODE)"
+TOGGLE_LABEL="󰔎 Switch to Dark / Light (Current: $CURRENT_MODE)"
 
 # Lista de opções para o Wofi
 MENU_OPTIONS="$TOGGLE_LABEL\n"

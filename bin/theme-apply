@@ -94,6 +94,6 @@ if command -v swaync-client >/dev/null 2>&1; then
 fi
 
 # Notificação
-notify-send "Tema Atualizado" "Tema: $THEME ($MODE)" -i preferences-desktop-theme 2>/dev/null
+notify-send "Theme changed" "Theme: $THEME ($MODE)" -i preferences-desktop-theme 2>/dev/null
 
 echo "Tema '$THEME' ($MODE) aplicado com sucesso!"

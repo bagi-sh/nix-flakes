@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
     # Flake Inputs
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # inputs.spotatui.packages.${pkgs.stdenv.hostPlatform.system}.default
     
     # Wayland & Desktop Services
     waybar
@@ -22,6 +21,7 @@
     playerctl
     pavucontrol
     networkmanagerapplet
+    libnotify
     adwaita-icon-theme
     wlogout
     xwayland

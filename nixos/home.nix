@@ -12,6 +12,7 @@
     ripgrep
     git-lfs
     spotatui
+    go
   ];
 
   home.sessionVariables = {

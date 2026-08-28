@@ -13,14 +13,14 @@ fi
 WALLPAPERS_DIR="$DOTFILES_DIR/themes/$CURRENT_THEME/wallpapers"
 
 if [ ! -d "$WALLPAPERS_DIR" ]; then
-    notify-send "Erro Wallpaper" "Diretório $WALLPAPERS_DIR não encontrado!" -u critical 2>/dev/null
+    notify-send "Error Wallpaper" " $WALLPAPERS_DIR Directory not found " -u critical 2>/dev/null
     exit 1
 fi
 
 WALLPAPERS=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -exec basename {} \; | sort)
 
 if [ -z "$WALLPAPERS" ]; then
-    notify-send "Wallpaper" "Nenhum wallpaper encontrado em $WALLPAPERS_DIR" 2>/dev/null
+    notify-send "Wallpaper" "Dont found valid files on $WALLPAPERS_DIR" 2>/dev/null
     exit 0
 fi
 
@@ -45,5 +45,5 @@ if [ -f "$CHOSEN_PATH" ]; then
     elif command -v swww >/dev/null 2>&1; then
         swww img "$CHOSEN_PATH" --transition-type random --transition-fps 60 >/dev/null 2>&1 &
     fi
-    notify-send "Wallpaper Atualizado" "$SELECTED" -i preferences-desktop-wallpaper 2>/dev/null
+    notify-send "Wallpaper changed" "$SELECTED" -i preferences-desktop-wallpaper 2>/dev/null
 fi
