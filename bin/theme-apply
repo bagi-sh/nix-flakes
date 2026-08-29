@@ -96,4 +96,4 @@ fi
 # Notificação
 notify-send "Theme changed" "Theme: $THEME ($MODE)" -i preferences-desktop-theme 2>/dev/null
 
-echo "Tema '$THEME' ($MODE) aplicado com sucesso!"
+echo "Teme '$THEME' ($MODE) aplicado com sucesso!"

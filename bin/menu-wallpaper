@@ -42,8 +42,10 @@ if [ -f "$CHOSEN_PATH" ]; then
             --transition-fps 60 \
             --transition-step 90 \
             --transition-duration 2 >/dev/null 2>&1 &
+        ln -sfn "$CHOSEN_PATH" $HOME/.config/themes/active/wallpaper
     elif command -v swww >/dev/null 2>&1; then
         swww img "$CHOSEN_PATH" --transition-type random --transition-fps 60 >/dev/null 2>&1 &
+        ln -sfn "$CHOSEN_PATH" $HOME/.config/themes/active/wallpaper
     fi
     notify-send "Wallpaper changed" "$SELECTED" -i preferences-desktop-wallpaper 2>/dev/null
 fi

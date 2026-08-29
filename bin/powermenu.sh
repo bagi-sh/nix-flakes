@@ -7,7 +7,7 @@ option_shutdown="󰐥 Shutdown"
 
 options="$option_shutdown\n$option_suspend\n$option_reboot\n$option_logout\n$option_lock"
 
-choice=$(echo -e "$options" | wofi --dmenu --hide-search --prompt "Power Menu" --location top_right --width 400 --height 50 --xoffset -10 --yoffset 5 )
+choice=$(echo -e "$options" | wofi --dmenu --hide-search --prompt "Power Menu" --location top_right --width 200 --lines 5 --xoffset -10 --yoffset 5 )
 
 case "$choice" in
     "$option_lock")
