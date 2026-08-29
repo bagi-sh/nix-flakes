@@ -22,7 +22,13 @@
   home.sessionPath = [
     "$HOME/dotfiles/bin"
   ];
-
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark"; # Ou "Papirus", "Papirus-Light"
+      package = pkgs.papirus-icon-theme;
+    };
+  };
 xdg.configFile = {
     "niri".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/niri;
     "foot".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/foot;
@@ -32,7 +38,6 @@ xdg.configFile = {
     "tmux".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/tmux;
     "wofi".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/wofi;
     "swaync".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/swaync;
-    # Adicione outras pastas que estiverem dentro do seu dotconfig:
-    # "foot".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/foot;
+    "hypr".source = config.lib.file.mkOutOfStoreSymlink /home/bagi/dotfiles/dotconfig/hypr;
   };
 }
