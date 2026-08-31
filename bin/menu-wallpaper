@@ -17,7 +17,7 @@ if [ ! -d "$WALLPAPERS_DIR" ]; then
     exit 1
 fi
 
-WALLPAPERS=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -exec basename {} \; | sort)
+WALLPAPERS=$(find "$WALLPAPERS_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.gif" \) -exec basename {} \; | sort)
 
 if [ -z "$WALLPAPERS" ]; then
     notify-send "Wallpaper" "Dont found valid files on $WALLPAPERS_DIR" 2>/dev/null

@@ -13,6 +13,7 @@ window#waybar {
     color: @fg;
     padding: 0;
     margin: 0;
+    opacity: 0.9;
 }
 
 #workspaces button {
@@ -30,6 +31,7 @@ window#waybar {
     background: @ws-active-bg;
 }
 
+#mpris,
 #clock,
 #cpu,
 #memory,
@@ -42,6 +44,7 @@ window#waybar {
     margin: 1px;
     padding: 0 5px;
     border-radius: 0;
+    opacity: 1;
 }
 
 #workspaces,
@@ -50,4 +53,5 @@ window#waybar {
 #custom-theme,
 #custom-power {
     margin-right: 16px;
+    opacity: 1;
 }

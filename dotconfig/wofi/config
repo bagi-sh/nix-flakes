@@ -1,6 +1,6 @@
 # Window & Layout
-width=650
-height=500
+width=400
+height=350
 location=center
 anchor=center
 
@@ -10,7 +10,7 @@ prompt=Search...
 allow_images=true
 stylesheet=/home/bagi/.config/wofi/style.css
 image_size=28
-columns=2
+columns=1
 insensitive=true
 no_actions=true
 term=foot

@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./nixos/home.nix
     ./nixos/modules/boot.nix
     ./nixos/modules/system.nix
     ./nixos/modules/desktop.nix

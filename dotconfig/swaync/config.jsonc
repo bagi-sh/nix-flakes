@@ -35,6 +35,7 @@
   "widgets": [
     "inhibitors",
     "title",
+    "mpris",
     "dnd",
     "notifications"
   ],
@@ -49,6 +50,11 @@
       "clear-all-button": true,
       "button-text": "Clear All"
     },
+    "mpris": {
+      "image-size": 80,
+      "image-radius": 8,
+      "blur": false
+    }
     "dnd": {
       "text": "Do Not Disturb"
     },

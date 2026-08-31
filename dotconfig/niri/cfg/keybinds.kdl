@@ -9,8 +9,7 @@ binds {
     Mod+Alt+R hotkey-overlay-title="Toggle Waybar" { spawn-sh "pkill -SIGUSR1 waybar"; }
     Mod+Alt+T hotkey-overlay-title="Theme Menu: wofi" { spawn "~/dotfiles/bin/menu-theme"; }
     Mod+Alt+W hotkey-overlay-title="Wallpaper Menu: wofi" { spawn "~/dotfiles/bin/menu-wallpaper"; }
-    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
-
+    Mod+N     hotkey-overlay-title="Notfication Center: Swaync" { spawn-sh "swaync-client -t -sw"; }
     // Audio & Media Keys
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
@@ -26,7 +25,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // Navigation & Window Focus
-    Mod+O repeat=false { toggle-overview; }
+    Mod+O repeat=false { spawn-sh "niri msg action toggle-overview && pkill -SIGUSR1 .waybar-wrapped"; }
     Mod+C repeat=false { close-window; }
 
     Mod+Left  { focus-column-left; }
@@ -155,6 +154,6 @@ binds {
     Alt+Print  { screenshot-window; }
 
     // Session & Inhibitors
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-    Mod+Shift+Q                       { spawn "powermenu.sh"; }
+    Mod+Escape allow-inhibiting=false  { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+Q { spawn "powermenu.sh"; }
 }
