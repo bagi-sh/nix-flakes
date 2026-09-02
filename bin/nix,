@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+respostas=(
+    "Sim, com certeza."
+    "Sem dúvida."
+    "Resposta nebulosa, não tenho certeza."
+    "Melhor não te dizer agora."
+    "Minha resposta é não."
+    "Minhas fontes dizem não."
+    "Definitivamente não."
+)
+
+if [ -z "$1" ]; then
+    echo "Uso: $0 \"sua pergunta\""
+    exit 1
+fi
+
+total=${#respostas[@]}
+indice=$(( RANDOM % total ))
+
+echo "${respostas[$indice]}"

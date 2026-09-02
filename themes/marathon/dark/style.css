@@ -1,0 +1,10 @@
+@define-color bg              #1a1c23; 
+@define-color fg              #e0e2ea; 
+@define-color ws-active-bg    #d4ff00; 
+@define-color ws-active-fg    #1a1c23; 
+@define-color ws-hover-bg     #2d303b; 
+@define-color ws-hover-fg     #00e5ff; 
+@define-color ws-inactive     #7a8094; 
+@define-color module-bg       #242631; 
+@define-color border-color    #434756; 
+@define-color accent          #00e5ff;

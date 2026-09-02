@@ -38,6 +38,9 @@
     # CLI Tools
     gcc
     gnumake
+    age
+    gocryptfs
+    mat2
     cmake
     rustc
     cargo
